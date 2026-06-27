@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praveen B.S | Senior AML & KYC Analyst Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --text-bright: #f0f6fc;
+            --accent-gold: #d4af37;
+            --alert-red: #ff4d4d;
+            --success-green: #2ea44f;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header / Hero Section */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: radial-gradient(circle at top, #1f293d 0%, var(--bg-color) 70%);
+        }
+
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+                text-align: left;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .profile-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .profile-wrapper {
+                flex-direction: row;
+            }
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .header-text h1 {
+            color: var(--text-bright);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .header-text h2 {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+        }
+
+        .contact-info a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .contact-info a:hover {
+            color: var(--text-bright);
+            text-decoration: underline;
+        }
+
+        /* AML Animation Widget */
+        .aml-animation-box {
+            width: 100%;
+            max-width: 340px;
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .aml-animation-box {
+                margin-top: 0;
+            }
+        }
+
+        .aml-title {
+            color: var(--accent-gold);
+            font-weight: bold;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .ticker-line {
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .system-log {
+            color: #58a6ff;
+        }
+
+        .alert-triggered {
+            color: var(--alert-red);
+            font-weight: bold;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* Layout Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        section h3 {
+            color: var(--text-bright);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Metric Highlights */
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: var(--bg-color);
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .metric-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+        }
+
+        /* Job Block */
+        .job-block {
+            margin-bottom: 20px;
+        }
+
+        .job-title {
+            color: var(--text-bright);
+            font-weight: bold;
+        }
+
+        .job-meta {
+            font-size: 0.85rem;
+            color: #8b949e;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Tags for Skills & Certs */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .tag-cert {
+            border-color: rgba(212, 175, 55, 0.4);
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header/Hero Area -->
+    <header>
+        <div class="profile-wrapper">
+            <img src="WhatsApp Image 2026-06-27 at 11.39.55 AM.jpeg" alt="Praveen B.S" class="profile-img">
+            <div class="header-text">
+                <h1>Praveen B.S</h1>
+                <h2>Senior AML & KYC Analyst | Financial Crime Compliance Specialist</h2>
+                <div class="contact-info">
+                    <a href="mailto:praveensudhabalakrishnan@gmail.com">📧 praveensudhabalakrishnan@gmail.com</a>
+                    <a href="https://linkedin.com/in/praveenbs" target="_blank">🔗 LinkedIn</a>
+                    <p style="margin-top: 5px; color:#8b949e;">📍 Thiruvananthapuram, Kerala, India</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AML Transaction Monitoring Terminal Simulation -->
+        <div class="aml-animation-box">
+            <div class="aml-title">
+                <span>AML_MONITOR_v4.2</span>
+                <span style="color: var(--success-green);">● LIVE</span>
+            </div>
+            <div id="ticker-container">
+                <!-- Lines populated dynamically by javascript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="grid">
+        <!-- Left Main Column -->
+        <div class="main-col">
+            <section id="summary">
+                <h3>Professional Summary</h3>
+                <p>Results-driven Senior AML & KYC Analyst with 5+ years of specialized experience in Anti-Money Laundering (AML), transaction monitoring, customer due diligence, and financial crime compliance. Recognized Subject Matter Expert across AML/KYC investigations, leading high-performing teams and driving operational excellence in regulatory compliance.</p>
+            </section>
+
+            <section id="experience">
+                <h3>Professional Experience</h3>
+
+                <div class="metrics-bar">
+                    <div class="metric-card"><div class="metric-num">20%</div><div class="metric-label">Efficiency Gain</div></div>
+                    <div class="metric-card"><div class="metric-num">98%+</div><div class="metric-label">SLA Adherence</div></div>
+                    <div class="metric-card"><div class="metric-num">500+</div><div class="metric-label">EDD Reviews Done</div></div>
+                </div>
+
+                <div class="job-block">
+                    <div class="job-title">Senior AML Analyst — H&R Block</div>
+                    <div class="job-meta">June 2026 - Present | Thiruvananthapuram, India</div>
+                    <ul>
+                        <li>Analyze high-risk alerts from transaction monitoring systems, achieving 99.5% accuracy rate on CDD reviews across 200+ monthly cases.</li>
+                        <li>Perform Enhanced Due Diligence (EDD) reviews for high-risk customer segments including PEPs, HNWIs, and high-risk entities.</li>
+                        <li>Escalate and manage high-risk cases within a precise 24-hour window, keeping 100% SLA compliance.</li>
+                    </ul>
+                </div>
+
+                <div class="job-block">
+                    <div class="job-title">Senior Process Associate - AML/KYC SME — Guidehouse India Pvt. Ltd.</div>
+                    <div class="job-meta">November 2024 - May 2026 | Thiruvananthapuram, India</div>
+                    <ul>
+                        <li>Led AML/KYC investigations team managing workflow allocation, SLA tracking, and processing 300+ alerts monthly; boosted throughput by 30%.</li>
+                        <li>Conducted PEP screening and adverse media reviews using LexisNexis and World Compliance tools across 500+ annual reviews.</li>
+                        <li>Optimized case review workflows, reducing average handling time from 45 to 36 minutes (a 20% process improvement).</li>
+                    </ul>
+                </div>
+                
+                <div class="job-block">
+                    <div class="job-title">Warehouse Supervisor — Aadam Enterprises</div>
+                    <div class="job-meta">January 2021 - January 2022 | Pollachi, India</div>
+                    <ul>
+                        <li>Managed end-to-end inventory control and logistics operations for a 500+ SKU facility.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Sidebar Column -->
+        <div class="side-col">
+            <section id="skills">
+                <h3>Core Competencies</h3>
+                <div class="tags-container">
+                    <span class="tag">Anti-Money Laundering</span>
+                    <span class="tag">KYC / CDD / EDD</span>
+                    <span class="tag">SAR/STR Drafting</span>
+                    <span class="tag">Sanctions Screening</span>
+                    <span class="tag">Transaction Monitoring</span>
+                    <span class="tag">PEP Screening</span>
+                    <span class="tag">LexisNexis</span>
+                    <span class="tag">World Compliance</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">SLA Management</span>
+                </div>
+            </section>
+
+            <section id="certifications">
+                <h3>Certifications</h3>
+                <div class="tags-container">
+                    <span class="tag tag-cert">Global AML & Compliance (Guidehouse)</span>
+                    <span class="tag tag-cert">SAR/STR Compliance Deep Dive</span>
+                    <span class="tag tag-cert">Financial Intelligence Against Human Trafficking</span>
+                    <span class="tag tag-cert">Diploma in Fraud Management & AML Awareness</span>
+                    <span class="tag tag-cert">KYC & Customer Due Diligence</span>
+                </div>
+            </section>
+
+            <section id="education">
+                <h3>Education</h3>
+                <p style="font-weight: bold; font-size: 0.95rem; color: var(--text-bright);">MBA - Finance & Logistics</p>
+                <p style="font-size: 0.85rem; color: #8b949e; margin-bottom: 10px;">Nehru College of Management | 2018-2020</p>
+                
+                <p style="font-weight: bold; font-size: 0.95rem; color: var(--text-bright);">B.Com - Banking & Finance</p>
+                <p style="font-size: 0.85rem; color: #8b949e;">Nehru Arts and Science College | 2015-2018</p>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Live Transaction Stream Simulator for AML Profile
+    const container = document.getElementById('ticker-container');
+    const logs = [
+        "SYS: Initializing screening stream...",
+        "TX_ID_8842: USD 1,200 -> OK (Low Risk)",
+        "TX_ID_8843: EUR 450 -> OK (Low Risk)",
+        "SYS: PEP check processing...",
+        "TX_ID_8844: USD 9,500 -> OK (Retail)",
+        "STRM: Checking structuring flags...",
+        "⚠️ WARN: Rapid succession tx detected",
+        "🛑 ALERT: Velocity limit triggered!",
+        "🚨 SAR ESCALATION: Target file routed.",
+        "SYS: Monitoring stream resumed..."
+    ];
+
+    let index = 0;
+    function runTicker() {
+        if (container.children.length >= 7) {
+            container.removeChild(container.firstChild);
+        }
+        
+        const line = document.createElement('div');
+        line.className = 'ticker-line';
+        
+        let currentLog = logs[index];
+        
+        if (currentLog.startsWith("🚨") || currentLog.startsWith("🛑")) {
+            line.className += ' alert-triggered';
+        } else if (currentLog.startsWith("SYS:")) {
+            line.className += ' system-log';
+        }
+
+        line.innerText = currentLog;
+        container.appendChild(line);
+        
+        index = (index + 1) % logs.length;
+        setTimeout(runTicker, 1800);
+    }
+    runTicker();
+</script>
+</body>
+</html>
